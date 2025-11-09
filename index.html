@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EBIN TRACKER — Full 5-Month Roadmap (Striver-like)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f1724; --muted:#9aa4b2; --card:#071022;
+      --accent:#fb923c; --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071022 0,#071227 80%);color:#e6eef6;padding:20px}
+    .container{max-width:1150px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .logo{width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#fb923c,#f97316);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071227}
+    h1{margin:0;font-size:20px}
+    .subtitle{font-size:13px;color:var(--muted)}
+    .controls{display:flex;gap:8px;align-items:center}
+    button{background:var(--panel);border:1px solid rgba(255,255,255,0.03);color:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .primary{background:var(--accent);color:#071227;border:none}
+    .small{font-size:13px;color:var(--muted)}
+    .progress{display:flex;align-items:center;gap:12px}
+    .progress-bar{height:10px;background:var(--glass);border-radius:999px;width:240px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#f97316);width:0%}
+    main{margin-top:12px}
+    .month{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);border-radius:10px;margin-bottom:12px}
+    .month-head{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .month-desc{color:var(--muted);font-size:13px;margin-top:6px}
+    .month-body{padding:12px 16px;border-top:1px dashed rgba(255,255,255,0.03)}
+    .week{background:#061129;border-radius:8px;padding:10px;margin-bottom:10px}
+    .week-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .topic{display:grid;grid-template-columns:28px 1fr 260px;gap:10px;padding:10px;border-radius:6px;align-items:start}
+    .topic + .topic{margin-top:8px}
+    .checkbox{width:20px;height:20px}
+    .topic-title{font-weight:700}
+    .meta{font-size:12px;color:var(--muted);margin-top:6px}
+    .resources{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .resource{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:6px;font-size:12px;color:var(--muted);text-decoration:none}
+    .why{font-size:13px;color:#dbeafe;margin-top:8px}
+    .learn{margin-top:8px;padding-left:16px;color:var(--muted)}
+    .learn li{margin-bottom:6px}
+    @media (max-width:920px){ .topic{grid-template-columns:28px 1fr} .topic> :nth-child(3){display:none} }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">EB</div>
+        <div>
+          <h1>EBIN TRACKER — A2Z MAANG Full-Stack Roadmap</h1>
+          <div class="subtitle">From beginner → MAANG-level full-stack in 5 months (Dec → Apr)</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="progress">
+          <div class="small">Overall:</div>
+          <div class="small" id="overallPct">0%</div>
+          <div class="progress-bar" title="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="controls">
+          <button id="markAll">Mark All Complete</button>
+          <button id="unmarkAll">Mark All Incomplete</button>
+          <button id="exportBtn">Export</button>
+          <label style="background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;cursor:pointer">Import
+            <input id="import" type="file" accept=".json" style="display:none"/>
+          </label>
+          <button id="resetBtn" title="Hard reset">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="root"></main>
+
+    <div style="margin-top:18px;color:var(--muted);font-size:13px">
+      Local storage key: <code>ebin_fullstack_progress_v2</code> — Use Export/Import to backup progress.
+    </div>
+  </div>
+
+<script>
+/* Full 20-week roadmap data (comprehensive). Each topic has title, category, resources, learn[], practice, why, suggestedTime, difficulty */
+const STORAGE_KEY = 'ebin_fullstack_progress_v2';
+
+const roadmap = {
+  months: [
+    // DECEMBER (Weeks 1-4)
+    {
+      id:'dec',
+      title:'DECEMBER — Frontend Core & JavaScript Foundations',
+      description:'HTML, CSS, JS, DOM, Fetch API, Accessibility, Perf, Git. Build resume, portfolio, microapps.',
+      weeks:[
+        { id:'dec-w1', title:'Week 1 — HTML Structure & CSS Basics', items:[
+          { id:'dec-w1-1', title:'HTML5 Semantic Structure', category:'HTML', resources:[
+            {label:'Traversy: HTML Crash', href:'https://www.youtube.com/watch?v=UB1O30fR-EE'},
+            {label:'MDN: HTML Guide', href:'https://developer.mozilla.org/en-US/docs/Learn/HTML'}
+          ], learn:[
+            'doctype & basic page skeleton','header/nav/main/section/article/footer','semantic elements vs divs','forms & labels','meta tags & viewport'
+          ], practice:'Build Interactive Resume (semantic markup + contact form).', why:'Accessibility + SEO + clear component anatomy.', suggestedTime:'4 hrs', difficulty:'Easy'},
+
+          { id:'dec-w1-2', title:'CSS Fundamentals & Box Model', category:'CSS', resources:[
+            {label:'Kevin Powell CSS', href:'https://www.youtube.com/@KevinPowell'},
+            {label:'MDN: CSS', href:'https://developer.mozilla.org/en-US/docs/Web/CSS'}
+          ], learn:[
+            'box model (content/padding/border/margin)','display types','typography basics','colors and variables','CSS reset/normalize'
+          ], practice:'Style resume with external stylesheet & CSS variables.', why:'Foundation for consistent UI.', suggestedTime:'3 hrs', difficulty:'Easy'},
+
+          { id:'dec-w1-3', title:'Responsive Layouts: Flexbox & Grid', category:'Layout', resources:[
+            {label:'Flexbox Froggy', href:'https://flexboxfroggy.com/'},
+            {label:'CSS Grid Guide', href:'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout'}
+          ], learn:['flex container properties','grid-template basics','responsive breakpoints','mobile-first patterns','gap & alignment techniques'], practice:'Build portfolio grid; responsive header/footer.', why:'Essential for modern responsive UIs.', suggestedTime:'4 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'dec-w2', title:'Week 2 — JavaScript Fundamentals & DOM', items:[
+          { id:'dec-w2-1', title:'ES6+ Syntax & Modern JS', category:'JavaScript', resources:[
+            {label:'freeCodeCamp JS', href:'https://www.youtube.com/watch?v=PkZNo7MFNFg'},
+            {label:'javascript.info', href:'https://javascript.info/'}
+          ], learn:['let/const','arrow functions & this','destructuring','spread/rest','map/filter/reduce','promise basics'], practice:'Small utilities & array practice.', why:'Modern JS idioms used everywhere.', suggestedTime:'6 hrs', difficulty:'Medium'},
+
+          { id:'dec-w2-2', title:'DOM, Events & State (Vanilla)', category:'DOM', resources:[
+            {label:'DOM Guide', href:'https://javascript.info/dom-nodes'}
+          ], learn:['querySelector vs getElement','event listeners & delegation','createElement & append','form events','localStorage basics'], practice:'Build To-Do CRUD with localStorage.', why:'Shows how React abstracts DOM.', suggestedTime:'6 hrs', difficulty:'Medium'},
+
+          { id:'dec-w2-3', title:'Timers, Debounce, Throttle', category:'JS', resources:[
+            {label:'MDN Timers', href:'https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout'}
+          ], learn:['setTimeout/setInterval','clearInterval','debounce pattern','throttle pattern','use cases in search inputs'], practice:'Implement TempoTimer + debounce for search.', why:'Control async behavior and UX.', suggestedTime:'3 hrs', difficulty:'Easy'}
+        ]},
+
+        { id:'dec-w3', title:'Week 3 — Fetch, APIs & Async Patterns', items:[
+          { id:'dec-w3-1', title:'Fetch API, async/await, error handling', category:'APIs', resources:[
+            {label:'MDN Fetch', href:'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API'}
+          ], learn:['fetch basics','async/await','try/catch','parsing JSON','AbortController','retries/backoff'], practice:'Build fetchJson utility with retry.', why:'Every app connects to remote data.', suggestedTime:'4 hrs', difficulty:'Medium'},
+
+          { id:'dec-w3-2', title:'Consume a third-party API (OpenWeather)', category:'Project', resources:[
+            {label:'OpenWeather', href:'https://openweathermap.org/api'}
+          ], learn:['read API docs','API key security','input debouncing','error & edge states','UX loading'], practice:'Weather Insight App (deployed).', why:'Real-world data integration.', suggestedTime:'8 hrs', difficulty:'Medium'},
+
+          { id:'dec-w3-3', title:'Postman & API testing basics', category:'Tools', resources:[
+            {label:'Postman Learning', href:'https://learning.postman.com/'}
+          ], learn:['create collections','inspect requests','environment variables','mock servers','automated tests basics'], practice:'Create collection for your weather API.', why:'Testing helps debug API issues.', suggestedTime:'2 hrs', difficulty:'Easy'}
+        ]},
+
+        { id:'dec-w4', title:'Week 4 — Performance, Accessibility & Git', items:[
+          { id:'dec-w4-1', title:'Performance basics & Lighthouse', category:'Perf', resources:[
+            {label:'web.dev Performance', href:'https://web.dev/fast/'}
+          ], learn:['image optimization','lazy loading','critical CSS','preload/prefetch','audit with Lighthouse'], practice:'Run Lighthouse; fix top 3 issues.', why:'Faster apps = better UX & recruiter points.', suggestedTime:'3 hrs', difficulty:'Medium'},
+
+          { id:'dec-w4-2', title:'Accessibility (A11y) practical', category:'A11y', resources:[
+            {label:'MDN Accessibility', href:'https://developer.mozilla.org/en-US/docs/Learn/Accessibility'}
+          ], learn:['ARIA roles','tabindex & keyboard nav','forms accessible labels','semantic elements for screen readers','contrast & font-size'], practice:'Make portfolio accessible & document fixes.', why:'Inclusive + expected in production.', suggestedTime:'2 hrs', difficulty:'Medium'},
+
+          { id:'dec-w4-3', title:'Git & GitHub workflow', category:'Career', resources:[
+            {label:'Git Handbook', href:'https://guides.github.com/introduction/git-handbook/'}
+          ], learn:['init/clone/commit/push','feature branches','PR description templates','squash vs merge','.gitignore & secrets'], practice:'Open PR to your repo with feature branch.', why:'Essential collaboration skill.', suggestedTime:'2 hrs', difficulty:'Easy'}
+        ]}
+      ]
+    },
+
+    // JANUARY (Weeks 5-8)
+    {
+      id:'jan',
+      title:'JANUARY — React Basics, Hooks & UI Systems',
+      description:'React fundamentals, hooks, Tailwind, component systems, client caching patterns.',
+      weeks:[
+        { id:'jan-w1', title:'Week 5 — React Setup & Components', items:[
+          { id:'jan-w1-1', title:'Vite + React fundamentals', category:'React', resources:[
+            {label:'React.dev', href:'https://react.dev/'},
+            {label:'Traversy React Crash', href:'https://www.youtube.com/watch?v=w7ejDZ8SWv8'}
+          ], learn:['Vite setup','JSX basics','component function signatures','props & composition','dev workflow'], practice:'Create reusable InfoCard & Button components.', why:'Base of modern frontend.', suggestedTime:'3 hrs', difficulty:'Easy'},
+
+          { id:'jan-w1-2', title:'State with useState', category:'React', resources:[
+            {label:'useState docs', href:'https://react.dev/reference/react/useState'}
+          ], learn:['primitive state','objects & arrays in state','functional updates','lifting state up'], practice:'Build small counter & form components.', why:'Essential hook for local state.', suggestedTime:'2 hrs', difficulty:'Easy'}
+        ]},
+
+        { id:'jan-w2', title:'Week 6 — Effects, Data & caching', items:[
+          { id:'jan-w2-1', title:'useEffect & data fetching patterns', category:'React', resources:[
+            {label:'useEffect docs', href:'https://react.dev/reference/react/useEffect'}
+          ], learn:['effect dependencies','cleanup','fetching inside effects','avoid race conditions','useRef for mounted state'], practice:'CineMatch: movie search with skeleton loaders.', why:'Critical for async UI flows.', suggestedTime:'6 hrs', difficulty:'Medium'},
+
+          { id:'jan-w2-2', title:'React Query basics (optional)', category:'React', resources:[
+            {label:'TanStack Query', href:'https://tanstack.com/query/v4'}
+          ], learn:['client caching','stale-while-revalidate','query keys','mutations & optimistic updates'], practice:'Refactor data fetching in CineMatch (optional).', why:'Improves UX & simplifies caching.', suggestedTime:'3 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'jan-w3', title:'Week 7 — Styling & Design Tokens', items:[
+          { id:'jan-w3-1', title:'Tailwind CSS & UI Patterns', category:'UI', resources:[
+            {label:'Tailwind Docs', href:'https://tailwindcss.com/docs'}
+          ], learn:['utility classes','responsive prefixes','custom config','component patterns','dark mode'], practice:'Build Flashcards UI with Tailwind.', why:'Rapid development & consistent UI.', suggestedTime:'5 hrs', difficulty:'Medium'},
+
+          { id:'jan-w3-2', title:'Component system & accessibility', category:'UI', resources:[
+            {label:'shadcn/ui', href:'https://ui.shadcn.com/'}
+          ], learn:['component interfaces','aria for components','keyboard support for modals & menus'], practice:'Make a Modal component accessible.', why:'Reusable accessible components speed up products.', suggestedTime:'3 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'jan-w4', title:'Week 8 — State & Visualization', items:[
+          { id:'jan-w4-1', title:'Context API for global state', category:'React', resources:[
+            {label:'Context docs', href:'https://react.dev/learn/context'}
+          ], learn:['provider & consumer patterns','avoid overuse','context for auth & theme'], practice:'BudgetBee: global state for auth and settings.', why:'Simple global store for many apps.', suggestedTime:'4 hrs', difficulty:'Medium'},
+
+          { id:'jan-w4-2', title:'Charting with Chart.js', category:'Visualization', resources:[
+            {label:'Chart.js Docs', href:'https://www.chartjs.org/docs/latest/'}
+          ], learn:['datasets & scales','tooltips & legends','react-chartjs-2 wrapper basics','performance for large datasets'], practice:'Add monthly charts to BudgetBee.', why:'Important for analytics dashboards.', suggestedTime:'3 hrs', difficulty:'Medium'}
+        ]}
+      ]
+    },
+
+    // FEBRUARY (Weeks 9-12)
+    {
+      id:'feb',
+      title:'FEBRUARY — Advanced React, Routing, Hooks & TypeScript',
+      description:'Protected routes, custom hooks, validation, TypeScript, testing, performance',
+      weeks:[
+        { id:'feb-w1', title:'Week 9 — Reducers & Patterns', items:[
+          { id:'feb-w1-1', title:'useReducer patterns & composition', category:'React', resources:[
+            {label:'useReducer Guide', href:'https://react.dev/learn/state-a-components-tree'}
+          ], learn:['action types & payloads','pure reducer functions','testing reducers','combine reducers pattern'], practice:'PlanSync: reducer-based task store.', why:'Predictable state transitions for complex flows.', suggestedTime:'5 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'feb-w2', title:'Week 10 — Routing & Auth flows', items:[
+          { id:'feb-w2-1', title:'React Router v6 & protected routes', category:'React', resources:[
+            {label:'React Router', href:'https://reactrouter.com/'}
+          ], learn:['route config','nested routes','guards & redirects','lazy loading routes'], practice:'NoteVerse: protected notes & nested folders.', why:'Multi-page app structure.', suggestedTime:'4 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'feb-w3', title:'Week 11 — Custom Hooks & Form Validation', items:[
+          { id:'feb-w3-1', title:'Custom hooks, useRef & validations', category:'React', resources:[
+            {label:'React Hook Form', href:'https://react-hook-form.com/'},
+            {label:'Yup', href:'https://github.com/jquense/yup'}
+          ], learn:['design reusable hooks','useRef for imperative APIs','RHF integration','schema validation with Yup'], practice:'StreamBox & TaskMind: custom hooks & validated forms.', why:'Cleaner code & better UX.', suggestedTime:'8 hrs', difficulty:'Hard'}
+        ]},
+
+        { id:'feb-w4', title:'Week 12 — TypeScript & Testing', items:[
+          { id:'feb-w4-1', title:'Intro to TypeScript for React', category:'TypeScript', resources:[
+            {label:'TypeScript Handbook', href:'https://www.typescriptlang.org/docs/'}
+          ], learn:['tsconfig basics','typing props & state','generics & utility types','migrating components'], practice:'Migrate core components to TypeScript.', why:'Catch bugs earlier & better DX.', suggestedTime:'8 hrs', difficulty:'Hard'},
+
+          { id:'feb-w4-2', title:'Testing: Jest & React Testing Library', category:'QA', resources:[
+            {label:'RTL Docs', href:'https://testing-library.com/docs/react-testing-library/intro/'}
+          ], learn:['unit vs integration tests','mocking APIs','testing hooks','component snapshots (avoid overuse)'], practice:'Write tests for reducers & hooks.', why:'Confidence for refactor & CI.', suggestedTime:'6 hrs', difficulty:'Hard'}
+        ]}
+      ]
+    },
+
+    // MARCH (Weeks 13-16)
+    {
+      id:'mar',
+      title:'MARCH — Backend: Node, Express, MongoDB, Docker, Redis',
+      description:'REST APIs, Auth, DB design, caching, containerization, testing',
+      weeks:[
+        { id:'mar-w1', title:'Week 13 — Node & Express Basics', items:[
+          { id:'mar-w1-1', title:'Node fundamentals & Express routes', category:'Backend', resources:[
+            {label:'Traversy Node Crash', href:'https://www.youtube.com/watch?v=fBNz5xF-Kx4'}
+          ], learn:['event loop & non-blocking I/O','express router/controllers','middleware patterns','error handling best practices','env config'], practice:'ServerBase API with route structure & logger.', why:'Foundational backend knowledge.', suggestedTime:'6 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'mar-w2', title:'Week 14 — Authentication & Security', items:[
+          { id:'mar-w2-1', title:'JWT Auth, bcrypt & security headers', category:'Auth', resources:[
+            {label:'JWT.io', href:'https://jwt.io/'},
+            {label:'bcrypt npm', href:'https://www.npmjs.com/package/bcrypt'}
+          ], learn:['password hashing','access vs refresh tokens','secure cookies vs auth header','Helmet & rate-limiter','input validation (Joi)'], practice:'AuthForge: signup/login + refresh token flow.', why:'Secure auth is essential for production.', suggestedTime:'8 hrs', difficulty:'Hard'}
+        ]},
+
+        { id:'mar-w3', title:'Week 15 — Databases: MongoDB & Modeling', items:[
+          { id:'mar-w3-1', title:'Mongoose schema design & aggregation', category:'Database', resources:[
+            {label:'MongoDB University', href:'https://university.mongodb.com/'}
+          ], learn:['schema design & normalization','indexes & query optimization','population vs embedding','aggregation pipeline','transactions basics'], practice:'Notes API with indexes & sample aggregation.', why:'Proper DB design impacts performance.', suggestedTime:'8 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'mar-w4', title:'Week 16 — Docker, Redis & Testing', items:[
+          { id:'mar-w4-1', title:'Dockerfile, Compose & Redis cache', category:'DevOps', resources:[
+            {label:'Docker Docs', href:'https://docs.docker.com/get-started/'},
+            {label:'Redis Docs', href:'https://redis.io/'}
+          ], learn:['writing Dockerfile','multi-stage builds','docker-compose services','connecting app to Redis','cache patterns & invalidation'], practice:'Compose for API+Mongo+Redis + cache hot endpoints.', why:'Local parity & caching for perf.', suggestedTime:'10 hrs', difficulty:'Hard'},
+
+          { id:'mar-w4-2', title:'API testing with Jest & Supertest', category:'QA', resources:[
+            {label:'Supertest', href:'https://github.com/visionmedia/supertest'}
+          ], learn:['writing integration tests','mocking DB or using test DB','setup/teardown hooks','CI test runs'], practice:'Add tests for Auth & Notes endpoints.', why:'Prevent regressions and enable CI.', suggestedTime:'6 hrs', difficulty:'Medium'}
+        ]}
+      ]
+    },
+
+    // APRIL (Weeks 17-20)
+    {
+      id:'apr',
+      title:'APRIL — MERN Integration, AWS, CI/CD, Monitoring & Flagship',
+      description:'Full-stack integration, cloud deploy, CI/CD, monitoring, advanced system design and flagship projects',
+      weeks:[
+        { id:'apr-w1', title:'Week 17 — Integration & Auth Flow', items:[
+          { id:'apr-w1-1', title:'Axios, CORS & token refresh flow', category:'Integration', resources:[
+            {label:'Axios Docs', href:'https://axios-http.com/docs/intro'}
+          ], learn:['CORS config for production','axios interceptors','refresh token strategy','csrf basics'], practice:'SkillSync: integrate login, protected routes & refresh flow.', why:'Critical full-stack glue code.', suggestedTime:'8 hrs', difficulty:'Hard'}
+        ]},
+
+        { id:'apr-w2', title:'Week 18 — File uploads, S3 & Search', items:[
+          { id:'apr-w2-1', title:'File uploads (Multer & S3 signed URLs)', category:'Storage', resources:[
+            {label:'AWS S3', href:'https://docs.aws.amazon.com/s3/'}
+          ], learn:['multipart form handling','direct uploads via signed URL','S3 object lifecycle','image optimization & CDN'], practice:'CodeTalk: enable image/file uploads & search.', why:'Storage & CDN are common in real apps.', suggestedTime:'12 hrs', difficulty:'Hard'}
+        ]},
+
+        { id:'apr-w3', title:'Week 19 — DevOps & CI/CD', items:[
+          { id:'apr-w3-1', title:'Docker Compose, Nginx proxy & deploy', category:'DevOps', resources:[
+            {label:'Nginx Docs', href:'https://nginx.org/en/docs/'}
+          ], learn:['Nginx reverse proxy + SSL','serving React build','deploying container on EC2','CI pipelines for build & deploy'], practice:'Deploy one full-stack app with CI/CD.', why:'Production deployment skills required.', suggestedTime:'12-18 hrs', difficulty:'Hard'},
+
+          { id:'apr-w3-2', title:'GitHub Actions: CI/CD pipelines', category:'CI/CD', resources:[
+            {label:'GitHub Actions', href:'https://docs.github.com/en/actions'}
+          ], learn:['create workflows','run tests on push','build & deploy steps','secrets management'], practice:'Add Actions workflow to run tests and deploy to environment.', why:'Automate release process.', suggestedTime:'6 hrs', difficulty:'Medium'}
+        ]},
+
+        { id:'apr-w4', title:'Week 20 — Monitoring, System Design & Flagship', items:[
+          { id:'apr-w4-1', title:'Logging & Monitoring (Winston & Sentry)', category:'Ops', resources:[
+            {label:'Winston', href:'https://github.com/winstonjs/winston'},
+            {label:'Sentry', href:'https://sentry.io/welcome/'}
+          ], learn:['structured logs','correlation ids','Sentry error capture','alerting basics','log retention'], practice:'Integrate Sentry & structured logging in flagship app.', why:'Production readiness & observability.', suggestedTime:'6 hrs', difficulty:'Medium'},
+
+          { id:'apr-w4-2', title:'Flagship: AI Code Review Assistant', category:'Flagship', resources:[
+            {label:'OpenAI API', href:'https://platform.openai.com/docs/'}
+          ], learn:['secure API usage','prompt engineering basics','storing results in DB','PDF generation from Node'], practice:'Build & deploy AI assistant; present architecture and demo.', why:'Flagship demonstrates end-to-end engineering breadth.', suggestedTime:'20+ hrs', difficulty:'Expert'},
+
+          { id:'apr-w4-3', title:'System Design Case Studies', category:'Design', resources:[
+            {label:'System Design Primer', href:'https://github.com/donnemartin/system-design-primer'}
+          ], learn:['sharding & replication','load balancing & caching','latency vs throughput tradeoffs','design a chat app & URL shortener'], practice:'Write architecture notes & diagrams for 3 case studies.', why:'Prepare for system design interviews.', suggestedTime:'8 hrs', difficulty:'Hard'}
+        ]}
+      ]
+    }
+  ]
+};
+
+// ---------- state & persistence ----------
+let state = null;
+function loadState(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw){
+    try { const parsed = JSON.parse(raw); if (parsed && parsed.months) { state = parsed; return; } }
+    catch(e){ console.warn('invalid save'); }
+  }
+  // deep copy
+  state = JSON.parse(JSON.stringify(roadmap));
+  state.months.forEach(m=>{ m.expanded=false; m.weeks.forEach(w=>{ w.expanded=false; w.items.forEach(i=> i.completed = !!i.completed); }); });
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+// ---------- render ----------
+const root = document.getElementById('root');
+const overallPct = document.getElementById('overallPct');
+const progressFill = document.getElementById('progressFill');
+
+function computeProgress(){
+  let total=0, done=0;
+  state.months.forEach(m=>m.weeks.forEach(w=>w.items.forEach(i=>{ total++; if (i.completed) done++; })));
+  const pct = total===0?0:Math.round((done/total)*100);
+  overallPct.textContent = pct + '%';
+  progressFill.style.width = pct + '%';
+}
+
+function createLink(r){
+  const a = document.createElement('a');
+  a.className = 'resource';
+  a.textContent = r.label;
+  a.href = r.href;
+  a.target = '_blank';
+  return a;
+}
+
+function render(){
+  root.innerHTML = '';
+  computeProgress();
+  state.months.forEach(month=>{
+    const mEl = document.createElement('div'); mEl.className='month';
+    const head = document.createElement('div'); head.className='month-head';
+    head.innerHTML = `<div><div style="font-weight:800">${month.title}</div><div class="month-desc">${month.description}</div></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="small">${month.weeks.length} weeks</div>
+        <button data-mid="${month.id}" class="toggleMonth">${month.expanded?'Collapse':'Expand'}</button>
+      </div>`;
+    mEl.appendChild(head);
+    if (month.expanded){
+      const body = document.createElement('div'); body.className='month-body';
+      month.weeks.forEach(week=>{
+        const wEl = document.createElement('div'); wEl.className='week';
+        wEl.innerHTML = `<div class="week-head"><div style="display:flex;gap:10px;align-items:center"><div style="width:10px;height:10px;background:var(--accent);border-radius:50%"></div><div style="font-weight:700">${week.title}</div></div>
+          <div><button data-mid="${month.id}" data-wid="${week.id}" class="toggleWeek">${week.expanded?'Hide':'Show'}</button></div></div>`;
+        if (week.expanded){
+          const list = document.createElement('div'); list.style.marginTop='10px';
+          week.items.forEach(item=>{
+            const t = document.createElement('div'); t.className='topic';
+            // checkbox
+            const c = document.createElement('div'); const cb = document.createElement('input'); cb.type='checkbox'; cb.className='checkbox'; cb.checked = !!item.completed;
+            cb.addEventListener('change', ()=>{ item.completed = cb.checked; saveState(); render(); });
+            c.appendChild(cb);
+            // main area
+            const main = document.createElement('div');
+            const title = document.createElement('div'); title.className='topic-title'; title.textContent = item.title;
+            const meta = document.createElement('div'); meta.className='meta'; meta.textContent = `${item.category} • ${item.suggestedTime || ''} • ${item.difficulty || ''}`;
+            const practice = document.createElement('div'); practice.className='why'; practice.textContent = item.practice || '';
+            const why = document.createElement('div'); why.className='meta'; why.style.marginTop='6px'; why.textContent = 'Why: ' + (item.why || '');
+            main.appendChild(title); main.appendChild(meta); main.appendChild(practice); main.appendChild(why);
+
+            // learn bullets
+            if (item.learn && item.learn.length){
+              const ul = document.createElement('ul'); ul.className='learn';
+              item.learn.forEach(x=>{ const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+              main.appendChild(ul);
+            }
+
+            // resources col
+            const col = document.createElement('div'); col.style.textAlign='right'; col.style.display='flex'; col.style.flexDirection='column'; col.style.alignItems='flex-end';
+            if (item.resources && item.resources.length){
+              const wrap = document.createElement('div'); wrap.className='resources';
+              item.resources.forEach(r=> wrap.appendChild(createLink(r)) );
+              col.appendChild(wrap);
+            }
+            t.appendChild(c); t.appendChild(main); t.appendChild(col);
+            list.appendChild(t);
+          });
+          wEl.appendChild(list);
+        }
+        body.appendChild(wEl);
+      });
+      mEl.appendChild(body);
+    }
+    root.appendChild(mEl);
+  });
+
+  // attach actions
+  document.querySelectorAll('.toggleMonth').forEach(b=> b.onclick = ()=>{
+    const id = b.getAttribute('data-mid');
+    const m = state.months.find(x=>x.id===id); if (!m) return; m.expanded = !m.expanded; saveState(); render();
+  });
+  document.querySelectorAll('.toggleWeek').forEach(b=> b.onclick = ()=>{
+    const mid = b.getAttribute('data-mid'), wid = b.getAttribute('data-wid');
+    const m = state.months.find(x=>x.id===mid); if (!m) return; const w = m.weeks.find(x=>x.id===wid); if (!w) return; w.expanded = !w.expanded; saveState(); render();
+  });
+}
+
+// controls
+document.getElementById('markAll').onclick = ()=>{ state.months.forEach(m=>m.weeks.forEach(w=>w.items.forEach(i=> i.completed = true))); saveState(); render(); };
+document.getElementById('unmarkAll').onclick = ()=>{ if(!confirm('Mark all incomplete?')) return; state.months.forEach(m=>m.weeks.forEach(w=>w.items.forEach(i=> i.completed = false))); saveState(); render(); };
+document.getElementById('exportBtn').onclick = ()=>{
+  const blob = new Blob([JSON.stringify(state, null, 2)],{type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'ebin_progress_v2.json'; a.click(); URL.revokeObjectURL(url);
+};
+document.getElementById('import').onchange = (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = (ev)=>{ try{ const parsed = JSON.parse(ev.target.result); if (!parsed.months) throw new Error('Invalid file'); state = parsed; saveState(); render(); alert('Imported'); } catch(err){ alert('Import failed: '+err.message); } }; r.readAsText(f);
+};
+document.getElementById('resetBtn').onclick = ()=>{
+  if(!confirm('Hard reset local progress?')) return; localStorage.removeItem(STORAGE_KEY); location.reload();
+};
+
+// init
+load();
+function load(){ const raw = localStorage.getItem(STORAGE_KEY); if (raw){ try{ const parsed = JSON.parse(raw); if (parsed && parsed.months) { state = parsed; render(); return; } } catch(e){ console.warn('corrupt'); } } state = JSON.parse(JSON.stringify(roadmap)); state.months.forEach(m=>{ m.expanded=false; m.weeks.forEach(w=>{ w.expanded=false; w.items.forEach(i=> i.completed = false); }); }); saveState(); render(); }
+
+</script>
+</body>
+</html>
